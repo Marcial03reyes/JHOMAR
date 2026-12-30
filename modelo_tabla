@@ -1,0 +1,47 @@
+<style>
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  background: #003366;
+  color: white;
+}
+
+td, th {
+  border: 1px solid #ccc;
+  padding: 6px;
+}
+</style>
+
+<p>Estimado(a),</p>
+
+@{if(
+startsWith(
+toLower(trim(item()?['NombreFocal'])),
+'rodrigo portugal'
+),
+'Rodrigo Portugal',
+concat(
+first(split(trim(item()?['NombreFocal']), ' ')),
+' ',
+first(skip(split(trim(item()?['NombreFocal']), ' '), 2))
+)
+)}
+
+<p>
+ Se detallan a continuación las actividades pendientes correspondientes a las áreas bajo tu responsabilidad:
+</p>
+
+
+@{body('table_activities')}
+
+<p>
+  Por favor, notificar al líder de cada área para que se procedan a finalizar. Caso contrario la nota del indicador se verá afectada.
+</p>
+
+<p>
+  Saludos cordiales,<br>
+  Equipo de Continuidad de Negocio
+</p>
