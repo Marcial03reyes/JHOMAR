@@ -1,0 +1,17 @@
+1) TablaFormato (Compose, pegar con fx)
+
+replace(replace(replace(body('Tabla'),'<table>','<table style=''border-collapse:collapse;width:100%''>'),'<th>','<th style=''background:#003366;color:white;border:1px solid #ccc;padding:6px''>'),'<td>','<td style=''border:1px solid #ccc;padding:6px''>')
+
+
+2) Cuerpo (Compose, pegar como texto normal, sin fx)
+
+<p>Estimado(a) @{first(body('SusAreas'))?['field_5']?['DisplayName']}:</p>
+<p>Por favor, revisa si la información de tus áreas es correcta o necesita actualizarse:</p>
+@{outputs('TablaFormato')}
+<p>Si hay algún cambio, responde a este correo con los datos correctos.</p>
+<p>Saludos cordiales,<br>Equipo de Continuidad de Negocio</p>
+
+
+3) Body del correo (pegar con fx)
+
+outputs('Cuerpo')
