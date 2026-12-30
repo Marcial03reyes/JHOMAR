@@ -1,4 +1,6 @@
-<p>Hola:</p>
+join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_6']))),'//p[not(starts-with(Email,"continuidad@"))]/DisplayName/text()'),' / ')
+
+<p>Estimado(a) @{first(body('SusAreas'))?['field_5']?['DisplayName']}:</p>
 <p>Por favor, revisa si la información de tus áreas es correcta o necesita actualizarse:</p>
 @{replace(body('Tabla'),'<table>','<table border="1" cellpadding="8" style="border-collapse:collapse">')}
 <p>Si hay algún cambio, responde a este correo con los datos correctos.</p>
