@@ -5,3 +5,6 @@ join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['fi
 @{replace(body('Tabla'),'<table>','<table border="1" cellpadding="8" style="border-collapse:collapse">')}
 <p>Si hay algún cambio, responde a este correo con los datos correctos.</p>
 <p>Gracias.</p>
+
+
+toLower(join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_9']))),'//p/Email/text()'),';'))
