@@ -22,6 +22,7 @@ join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['fi
 
 //p[not(starts-with(translate(Email,'CDN','cdn'),'continuidaddenegocios'))]/DisplayName/text()
 
+join(xpath(xml(addProperty(outputs('Vacio'),'r',addProperty(outputs('Vacio'),'p',item()?['field_6']))),outputs('RutaNombres')),' / ')
 
 union(split(join(body('Responsables'),';'),';'),split(join(body('Responsables'),';'),';'))
 
