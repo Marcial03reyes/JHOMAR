@@ -1,3 +1,17 @@
+FILAS - field_6
+
+join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_6']))),'//p[not(starts-with(translate(Email,''CDN'',''cdn''),''continuidaddenegocios@''))]/DisplayName/text()'),' / ')
+
+FILAS - field_7
+
+join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_7']))),'//p[not(starts-with(translate(Email,''CDN'',''cdn''),''continuidaddenegocios@''))]/DisplayName/text()'),' / ')
+
+FILAS - Lider Apoyo
+
+join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['L_x00ed_derApoyo']))),'//p[not(starts-with(translate(Email,''CDN'',''cdn''),''continuidaddenegocios@''))]/DisplayName/text()'),' / ')
+
+----- CONTENIDO ANTERIOR -----
+
 join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_6']))),'//p[not(starts-with(Email,"continuidad@"))]/DisplayName/text()'),' / ')
 
 <p>Estimado(a) @{first(body('SusAreas'))?['field_5']?['DisplayName']}:</p>
