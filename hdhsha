@@ -7,4 +7,6 @@ join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['fi
 <p>Gracias.</p>
 
 
+union(split(join(body('Responsables'),';'),';'),split(join(body('Responsables'),';'),';'))
+
 toLower(join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_9']))),'//p/Email/text()'),';'))
