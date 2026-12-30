@@ -1,1 +1,1 @@
-union(split(join(body('Responsables'),';'),';'),split(join(body('Responsables'),';'),';'))
+@and(not(equals(item()?['field_5']?['Email'],null)),not(contains(createArray('ROC','ODS','Web Corporativa'),item()?['Title'])))
