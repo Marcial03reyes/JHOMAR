@@ -1,29 +1,6 @@
-FILAS - field_6
+//p[not(starts-with(translate(Email,'CDN','cdn'),'continuidaddenegocios'))]/Email/text()
 
-join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_6']))),'//p[not(starts-with(translate(Email,''CDN'',''cdn''),''continuidaddenegocios@''))]/DisplayName/text()'),' / ')
 
-FILAS - field_7
+toLower(join(xpath(xml(addProperty(outputs('Vacio'),'r',addProperty(outputs('Vacio'),'p',item()?['field_9']))),outputs('RutaCorreos')),';'))
 
-join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_7']))),'//p[not(starts-with(translate(Email,''CDN'',''cdn''),''continuidaddenegocios@''))]/DisplayName/text()'),' / ')
-
-FILAS - Lider Apoyo
-
-join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['L_x00ed_derApoyo']))),'//p[not(starts-with(translate(Email,''CDN'',''cdn''),''continuidaddenegocios@''))]/DisplayName/text()'),' / ')
-
------ CONTENIDO ANTERIOR -----
-
-join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_6']))),'//p[not(starts-with(Email,"continuidad@"))]/DisplayName/text()'),' / ')
-
-<p>Estimado(a) @{first(body('SusAreas'))?['field_5']?['DisplayName']}:</p>
-<p>Por favor, revisa si la información de tus áreas es correcta o necesita actualizarse:</p>
-@{replace(body('Tabla'),'<table>','<table border="1" cellpadding="8" style="border-collapse:collapse">')}
-<p>Si hay algún cambio, responde a este correo con los datos correctos.</p>
-<p>Gracias.</p>
-
-//p[not(starts-with(translate(Email,'CDN','cdn'),'continuidaddenegocios'))]/DisplayName/text()
-
-join(xpath(xml(addProperty(outputs('Vacio'),'r',addProperty(outputs('Vacio'),'p',item()?['field_6']))),outputs('RutaNombres')),' / ')
-
-union(split(join(body('Responsables'),';'),';'),split(join(body('Responsables'),';'),';'))
-
-toLower(join(xpath(xml(addProperty(json('{}'),'r',addProperty(json('{}'),'p',item()?['field_9']))),'//p/Email/text()'),';'))
+take(outputs('GestoresUnicos'),2)
